@@ -1,0 +1,218 @@
+[
+  {
+    "id": "dawn",
+    "title": "风过琴弦",
+    "detail": "吉他与弦乐",
+    "category": "轻柔晨光",
+    "original": "Windswept",
+    "isrc": "USUAN1100757",
+    "filename": "dawn.wav"
+  },
+  {
+    "id": "joy",
+    "title": "暖意",
+    "detail": "钢琴",
+    "category": "轻柔晨光",
+    "original": "Heartwarming",
+    "isrc": "USUAN1100207",
+    "filename": "joy.wav"
+  },
+  {
+    "id": "moon",
+    "title": "梦中花园",
+    "detail": "钢琴与打击乐",
+    "category": "轻柔晨光",
+    "original": "Dream Culture",
+    "isrc": "USUAN1300046",
+    "filename": "moon.caf"
+  },
+  {
+    "id": "calm",
+    "title": "静下来",
+    "detail": "慢板钢琴",
+    "category": "轻柔晨光",
+    "original": "Calmant",
+    "isrc": "USUAN1100859",
+    "filename": "calm.caf"
+  },
+  {
+    "id": "bach",
+    "title": "C 大调前奏曲",
+    "detail": "巴赫 · 钢琴",
+    "category": "轻柔晨光",
+    "original": "Prelude in C (BWV 846)",
+    "isrc": "USUAN1100689",
+    "filename": "bach.caf"
+  },
+  {
+    "id": "dream",
+    "title": "梦渐清晰",
+    "detail": "钢琴与氛围音色",
+    "category": "轻柔晨光",
+    "original": "Dreams Become Real",
+    "isrc": "USUAN1500027",
+    "filename": "dream.caf"
+  },
+  {
+    "id": "porch",
+    "title": "门廊秋千",
+    "detail": "吉他与轻鼓",
+    "category": "原声与民谣",
+    "original": "Porch Swing Days - slower",
+    "isrc": "USUAN1100715",
+    "filename": "porch.caf"
+  },
+  {
+    "id": "celtic",
+    "title": "山野晨曲",
+    "detail": "提琴、竖琴与哨笛",
+    "category": "原声与民谣",
+    "original": "Achaidh Cheide",
+    "isrc": "USUAN1100340",
+    "filename": "celtic.caf"
+  },
+  {
+    "id": "village",
+    "title": "村间小路",
+    "detail": "竖笛、吉他与扬琴",
+    "category": "原声与民谣",
+    "original": "Thatched Villagers",
+    "isrc": "USUAN1100720",
+    "filename": "village.caf"
+  },
+  {
+    "id": "island",
+    "title": "海岛之舞",
+    "detail": "扬琴、竖琴与锡哨",
+    "category": "原声与民谣",
+    "original": "Celtic Impulse",
+    "isrc": "USUAN1100297",
+    "filename": "island.caf"
+  },
+  {
+    "id": "coast",
+    "title": "海角晴天",
+    "detail": "吉他、贝斯与鼓",
+    "category": "原声与民谣",
+    "original": "Montauk Point",
+    "isrc": "USUAN1400013",
+    "filename": "coast.caf"
+  },
+  {
+    "id": "guitar",
+    "title": "慢慢走",
+    "detail": "舒缓吉他",
+    "category": "原声与民谣",
+    "original": "Laid Back Guitars",
+    "isrc": "USUAN1100181",
+    "filename": "guitar.caf"
+  },
+  {
+    "id": "stars",
+    "title": "清晨波萨",
+    "detail": "吉他、贝斯与鼓",
+    "category": "爵士与拉丁",
+    "original": "Bossa Antigua",
+    "isrc": "USUAN1700069",
+    "filename": "stars.wav"
+  },
+  {
+    "id": "jazz",
+    "title": "街角摇摆",
+    "detail": "颤音琴与爵士钢琴",
+    "category": "爵士与拉丁",
+    "original": "George Street Shuffle",
+    "isrc": "USUAN1300035",
+    "filename": "jazz.caf"
+  },
+  {
+    "id": "samba",
+    "title": "伊莎贝尔桑巴",
+    "detail": "钢琴、贝斯与鼓",
+    "category": "爵士与拉丁",
+    "original": "Samba Isobel",
+    "isrc": "USUAN1700071",
+    "filename": "samba.caf"
+  },
+  {
+    "id": "lounge",
+    "title": "候机室",
+    "detail": "电钢琴与颤音琴",
+    "category": "爵士与拉丁",
+    "original": "Airport Lounge",
+    "isrc": "USUAN1100806",
+    "filename": "lounge.caf"
+  },
+  {
+    "id": "forecast",
+    "title": "晴间多云",
+    "detail": "长笛、小号与节奏组",
+    "category": "爵士与拉丁",
+    "original": "Local Forecast",
+    "isrc": "USUAN1300010",
+    "filename": "forecast.caf"
+  },
+  {
+    "id": "rag",
+    "title": "无花果叶",
+    "detail": "乔普林 · 拉格泰姆钢琴",
+    "category": "爵士与拉丁",
+    "original": "Fig Leaf Rag",
+    "isrc": "USUAN1100701",
+    "filename": "rag.caf"
+  },
+  {
+    "id": "round",
+    "title": "无忧早晨",
+    "detail": "尤克里里、马林巴与钟琴",
+    "category": "轻快出发",
+    "original": "Carefree",
+    "isrc": "USUAN1400037",
+    "filename": "round.wav"
+  },
+  {
+    "id": "monday",
+    "title": "晴朗星期一",
+    "detail": "钢琴、钟琴与打击乐",
+    "category": "轻快出发",
+    "original": "Cheery Monday",
+    "isrc": "USUAN1700065",
+    "filename": "monday.caf"
+  },
+  {
+    "id": "lemon",
+    "title": "柠檬汽水",
+    "detail": "吉他、钢片琴与马林巴",
+    "category": "轻快出发",
+    "original": "Easy Lemon",
+    "isrc": "USUAN1200076",
+    "filename": "lemon.caf"
+  },
+  {
+    "id": "riley",
+    "title": "好日子",
+    "detail": "钟琴、吉他与尤克里里",
+    "category": "轻快出发",
+    "original": "Life of Riley",
+    "isrc": "USUAN1400054",
+    "filename": "riley.caf"
+  },
+  {
+    "id": "wholesome",
+    "title": "元气满满",
+    "detail": "大提琴、中提琴与马林巴",
+    "category": "轻快出发",
+    "original": "Wholesome",
+    "isrc": "USUAN1900022",
+    "filename": "wholesome.caf"
+  },
+  {
+    "id": "sunday",
+    "title": "周日律动",
+    "detail": "吉他、风琴与雷鬼节奏",
+    "category": "轻快出发",
+    "original": "Sunday Dub",
+    "isrc": "USUAN1700031",
+    "filename": "sunday.caf"
+  }
+]
