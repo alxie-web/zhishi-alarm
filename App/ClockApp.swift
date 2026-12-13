@@ -122,7 +122,9 @@ struct ClockHome: View {
                                     Text(rule.timeText).font(.system(size: 35, weight: .medium, design: .rounded)).monospacedDigit()
                                     Text(rule.name + " · " + rule.summary).font(.subheadline)
                                     if rule.enabled {
-                                        if let dates = store.booked[rule.id], let first = dates.first, let last = dates.last {
+                                        if rule.cycle == .once, store.booked[rule.id]?.isEmpty == false {
+                                            Text("已排入系统闹钟").font(.caption).foregroundStyle(.secondary)
+                                        } else if let dates = store.booked[rule.id], let first = dates.first, let last = dates.last {
                                             Text("下次 " + China.label(first, "M月d日 E") + " · 已排至 " + China.label(last, "yyyy/M/d"))
                                                 .font(.caption).foregroundStyle(.secondary)
                                         } else { Text("暂无已排响铃").font(.caption).foregroundStyle(.secondary) }
@@ -130,6 +132,10 @@ struct ClockHome: View {
                                 }.frame(maxWidth: .infinity, alignment: .leading)
                             }.buttonStyle(.plain)
                             Toggle("开启" + rule.name, isOn: Binding(get: { rule.enabled }, set: { on in
+                                if on && rule.cycle == .once && rule.onceDate <= Date() {
+                                    editing = rule
+                                    return
+                                }
                                 var changed = rule; changed.enabled = on; store.save(changed)
                                 Task { if on { await store.authorizeAndRefresh() } else { await store.refresh() } }
                             })).labelsHidden()

@@ -126,7 +126,7 @@ struct Delivery {
         var onceChanged = false
         for i in rules.indices where rules[i].enabled && rules[i].cycle == .once {
             let rule = rules[i]
-            if China.calendar.date(bySettingHour: rule.hour, minute: rule.minute, second: 0, of: rule.anchor)! <= now {
+            if rule.onceDate <= now {
                 rules[i].enabled = false
                 onceChanged = true
             }

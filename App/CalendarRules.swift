@@ -86,17 +86,31 @@ struct ClockRule: Identifiable, Codable, Equatable {
         case .weekly: return "每周" + Self.weekOrder.filter(weekdays.contains).map { Self.weekNames[$0] }.joined(separator: "、")
         case .monthly: return "每月\(day)日"
         case .yearly: return "每年\(month)月\(day)日"
-        case .once: return China.label(anchor, "yyyy年M月d日")
+        case .once: return China.label(anchor, "yyyy年M月d日") + " · 仅一次"
         default: return cycle.rawValue
+        }
+    }
+    var onceDate: Date {
+        China.calendar.date(bySettingHour: hour, minute: minute, second: 0, of: anchor)!
+    }
+    func onceProblem(at now: Date) -> String? {
+        guard onceDate > now else { return "所选时间已过去，请选择将来的日期或时间。" }
+        guard skipHoliday else { return nil }
+        let parts = China.calendar.dateComponents([.year, .month, .day, .weekday], from: onceDate)
+        switch China.kind(parts) {
+        case .holiday: return "所选日期是放假日。若要当天响铃，请关闭「国务院放假期间停响」。"
+        case .unknown: return "该年的放假安排尚未收录。若要按指定日期响铃，请关闭「国务院放假期间停响」。"
+        default: return nil
         }
     }
     func occurrences(after now: Date, count: Int) -> [Date] {
         guard count > 0, cycle != .weekly || !weekdays.isEmpty else { return [] }
+        if cycle == .once { return onceProblem(at: now) == nil ? [onceDate] : [] }
         let cal = China.calendar
-        var cursor = cal.startOfDay(for: cycle == .once ? anchor : now)
+        var cursor = cal.startOfDay(for: now)
         let component: Calendar.Component = cycle == .yearly ? .year : cycle == .monthly ? .month : .day
         if component != .day { cursor = cal.dateInterval(of: component, for: cursor)!.start }
-        if needsCalendar { cursor = cycle == .once ? cursor : max(cursor, China.date(China.years.first!, 1, 1)) }
+        if needsCalendar { cursor = max(cursor, China.date(China.years.first!, 1, 1)) }
         var result: [Date] = []
         // Leap-day schedules can span an eight-year gap across a non-leap century.
         let maxSteps = needsCalendar ? max(800, (China.years.last! - cal.component(.year, from: cursor) + 1) * 366) : count * 8 + 16
@@ -118,7 +132,7 @@ struct ClockRule: Identifiable, Codable, Equatable {
                     }
                 }
             }
-            if result.count == count || cycle == .once { break }
+            if result.count == count { break }
             cursor = cal.date(byAdding: component, value: 1, to: cursor)!
         }
         return result

@@ -8,6 +8,26 @@ struct RuleEditor: View {
     @StateObject private var audio = Audition()
     @State private var showingMusic = false
     @State private var confirming = false
+    @State private var repeatCycle = Cycle.work
+    @State private var repeatSkipHoliday = true
+    @State private var onceSkipHoliday = false
+    @State private var saveProblem: String?
+
+    private var dated: Binding<Bool> { Binding(get: { rule.cycle == .once }, set: { once in
+        guard once != (rule.cycle == .once) else { return }
+        if once {
+            repeatCycle = rule.cycle
+            repeatSkipHoliday = rule.skipHoliday
+            rule.cycle = .once
+            rule.skipHoliday = onceSkipHoliday
+            let today = China.calendar.startOfDay(for: Date())
+            if rule.anchor < today { rule.anchor = today }
+        } else {
+            onceSkipHoliday = rule.skipHoliday
+            rule.cycle = repeatCycle
+            rule.skipHoliday = repeatSkipHoliday
+        }
+    }) }
     private var time: Binding<Date> { Binding(get: {
         China.date(2026, 1, 1, rule.hour, rule.minute)
     }, set: { date in
@@ -22,16 +42,23 @@ struct RuleEditor: View {
             let preview = rule.occurrences(after: Date(), count: 3)
             Form {
                 Section {
+                    Picker("闹钟类型", selection: dated) {
+                        Text("循环闹钟").tag(false)
+                        Text("指定日期").tag(true)
+                    }.pickerStyle(.segmented)
+                    if rule.cycle == .once {
+                        DatePicker("响铃日期", selection: $rule.anchor, displayedComponents: .date)
+                            .datePickerStyle(.compact).accessibilityIdentifier("alarmDate")
+                    }
                     DatePicker("响铃时间", selection: time, displayedComponents: .hourAndMinute)
                         .datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity).frame(height: 118).clipped()
                     TextField("闹钟名称", text: $rule.name)
                 } footer: { Text("所有闹钟按北京时间响铃。") }
-                Section("重复") {
-                    Picker("循环方式", selection: $rule.cycle) {
-                        ForEach(Cycle.allCases) { Text($0.rawValue).tag($0) }
-                    }
-                    if rule.cycle == .once {
-                        DatePicker("日期", selection: $rule.anchor, in: China.calendar.startOfDay(for: Date())..., displayedComponents: .date)
+                Section(rule.cycle == .once ? "指定日期选项" : "重复") {
+                    if rule.cycle != .once {
+                        Picker("循环方式", selection: $rule.cycle) {
+                            ForEach(Cycle.allCases.filter { $0 != .once }) { Text($0.rawValue).tag($0) }
+                        }
                     }
                     if rule.cycle == .weekly {
                         HStack(spacing: 2) {
@@ -83,7 +110,7 @@ struct RuleEditor: View {
                 }
                 Section {
                     if preview.isEmpty {
-                        Text(rule.cycle == .weekly && rule.weekdays.isEmpty ? "请选择至少一个星期。" : "当前设置没有可排日期，请检查时间、放假设置或日历覆盖年份。")
+                        Text(rule.cycle == .once ? (rule.onceProblem(at: Date()) ?? "请选择将来的响铃时间。") : rule.cycle == .weekly && rule.weekdays.isEmpty ? "请选择至少一个星期。" : "当前设置没有可排日期，请检查时间、放假设置或日历覆盖年份。")
                             .foregroundStyle(.secondary)
                     } else {
                         ForEach(preview, id: \.self) { date in
@@ -96,7 +123,7 @@ struct RuleEditor: View {
                             }.font(.subheadline)
                         }
                     }
-                } header: { Text("响铃预览") } footer: {
+                } header: { Text(rule.cycle == .once ? "仅响一次" : "响铃预览") } footer: {
                     if rule.cycle == .monthly || rule.cycle == .yearly { Text("遇到没有所选日期的月份或年份，自动跳过该次。") }
                 }
                 if existing { Button("删除闹钟", role: .destructive) { confirming = true } }
@@ -108,6 +135,10 @@ struct RuleEditor: View {
                 ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("保存") {
+                        if rule.cycle == .once, let problem = rule.onceProblem(at: Date()) {
+                            saveProblem = problem
+                            return
+                        }
                         rule.name = rule.name.trimmingCharacters(in: .whitespacesAndNewlines)
                         if rule.name.isEmpty { rule.name = "闹钟" }
                         rule.enabled = true
@@ -118,6 +149,9 @@ struct RuleEditor: View {
                 }
              }
         }.onDisappear { audio.stop() }
+        .alert("请调整响铃日期或时间", isPresented: Binding(get: { saveProblem != nil }, set: { if !$0 { saveProblem = nil } })) {
+            Button("好") { saveProblem = nil }
+        } message: { Text(saveProblem ?? "") }
         .confirmationDialog("删除这个闹钟？", isPresented: $confirming, titleVisibility: .visible) {
             Button("删除", role: .destructive) { store.remove(rule); Task { await store.refresh() }; dismiss() }
         }

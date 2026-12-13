@@ -23,6 +23,13 @@ import Foundation
         r.skipHoliday = false
         precondition(dates(China.date(2027,9,30),2) == ["2027-10-01 07:30"])
         precondition(dates(China.date(2027,10,1,7,30),1).isEmpty)
+        r.anchor = China.date(2032,2,29); r.hour = 0; r.minute = 5
+        precondition(dates(China.date(2032,2,28,23,59),48) == ["2032-02-29 00:05"])
+        precondition(dates(r.onceDate,48).isEmpty)
+        r.skipHoliday = true
+        precondition(r.onceProblem(at: China.date(2032,1,1))?.contains("尚未收录") == true)
+        let saved = try JSONDecoder().decode(ClockRule.self, from: JSONEncoder().encode(r))
+        precondition(saved.cycle.rawValue == "仅一次" && saved.onceDate == r.onceDate && saved.skipHoliday)
         r.cycle = .work
         precondition(dates(China.date(2028,1,1),1).isEmpty)
         print("通过：六种循环、跨年、春节、周日补班、月末、闰年及未知年份。")

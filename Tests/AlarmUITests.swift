@@ -51,6 +51,29 @@ final class AlarmUITests: XCTestCase {
         delete(row, in: app)
     }
 
+    @MainActor func testSpecificDateAlarmRoundTrip() throws {
+        let app = try launch()
+        app.buttons["添加"].tap()
+        app.buttons["指定日期"].tap()
+        let date = app.datePickers["alarmDate"]
+        XCTAssertTrue(date.waitForExistence(timeout: 3))
+        let holiday = app.switches["国务院放假期间停响"]
+        XCTAssertEqual(holiday.value as? String, "0")
+        let marker = UUID().uuidString.prefix(6)
+        let name = app.textFields["闹钟名称"]
+        name.tap()
+        name.typeText(String(marker))
+        app.buttons["保存"].tap()
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@ AND label CONTAINS '仅一次'", String(marker))).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 8))
+        row.tap()
+        XCTAssertTrue(app.buttons["指定日期"].isSelected)
+        XCTAssertTrue(date.exists)
+        XCTAssertEqual(holiday.value as? String, "0")
+        app.buttons["取消"].tap()
+        delete(row, in: app)
+    }
+
     @MainActor func testSystemBookingWhenAuthorized() throws {
         let app = try launch()
         let marker = String(UUID().uuidString.prefix(6))
